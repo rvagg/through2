@@ -90,6 +90,11 @@
               "release": "patch"
             },
             {
+              "type": "chore",
+              "scope": "deps-dev",
+              "release": false
+            },
+            {
               "type": "docs",
               "release": "patch"
             },
