@@ -5,7 +5,7 @@ updates:
     schedule:
       interval: 'daily'
     commit-message:
-      prefix: 'chore'
+      prefix: 'ci'
       include: 'scope'
     cooldown:
       default-days: 5
