@@ -1,3 +1,11 @@
+## [5.0.14](https://github.com/rvagg/through2/compare/v5.0.13...v5.0.14) (2026-12-11)
+
+### Trivial Changes
+
+* **deps:** bump actions/setup-node from 7.1.0 to 7.2.0 ([#140](https://github.com/rvagg/through2/issues/140)) ([1745cdd](https://github.com/rvagg/through2/commit/1745cdd55fc9c52d17dc718ecf8c7b42d7a610fc))
+* **no-release:** don't release for devDep and Actions bumps ([#139](https://github.com/rvagg/through2/issues/139)) ([f4369c3](https://github.com/rvagg/through2/commit/f4369c3cf4f1bec79340c307ed82278f0f8b9dfb))
+* preserve split UTF-8 in NDJSON examples ([702b7fe](https://github.com/rvagg/through2/commit/702b7fe74f7608913a3a5a899b9ab35dbfcc8522))
+
 ## [5.0.13](https://github.com/rvagg/through2/compare/v5.0.12...v5.0.13) (2026-11-25)
 
 ### Trivial Changes
