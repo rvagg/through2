@@ -12,6 +12,7 @@
 // winston, and similar.
 
 import { pipeline } from 'node:stream/promises'
+import { StringDecoder } from 'node:string_decoder'
 import { objectTransform } from './through2.js'
 
 const minLevel = (process.argv[2] || 'warn').toLowerCase()
@@ -49,9 +50,10 @@ await pipeline(
   // 1. Parse NDJSON: byte chunks in, objects out. The async generator handles
   //    line splitting across chunk boundaries.
   objectTransform(async function * (source) {
+    const decoder = new StringDecoder('utf8')
     let buf = ''
     for await (const chunk of source) {
-      buf += chunk.toString()
+      buf += decoder.write(chunk)
       const lines = buf.split('\n')
       buf = lines.pop()
       for (const line of lines) {
@@ -60,6 +62,7 @@ await pipeline(
         try { yield JSON.parse(line) } catch { /* skip non-JSON */ }
       }
     }
+    buf += decoder.end()
     if (buf.trim()) try { yield JSON.parse(buf) } catch { /* skip non-JSON */ }
   }),
 

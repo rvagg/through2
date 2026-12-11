@@ -196,14 +196,18 @@ objectTransform(async (item) => { observe(item); return item })
 Byte chunks in, line strings out. The async generator buffers across chunk boundaries.
 
 ```js
+import { StringDecoder } from 'node:string_decoder'
+
 objectTransform(async function * (source) {
+  const decoder = new StringDecoder('utf8')
   let buf = ''
   for await (const chunk of source) {
-    buf += chunk.toString()
+    buf += decoder.write(chunk)
     const lines = buf.split('\n')
     buf = lines.pop()
     for (const line of lines) yield line
   }
+  buf += decoder.end()
   if (buf) yield buf
 })
 ```
@@ -274,18 +278,22 @@ For anything beyond a quick demo, prefer `node:stream/promises`'s `pipeline()` o
 ```js
 import { pipeline } from 'node:stream/promises'
 import { createReadStream, createWriteStream } from 'node:fs'
+import { StringDecoder } from 'node:string_decoder'
 import { objectTransform } from 'through2'
 
 await pipeline(
   createReadStream('in.ndjson'),
   objectTransform(async function * (source) {
+    const decoder = new StringDecoder('utf8')
     let buf = ''
     for await (const chunk of source) {
-      buf += chunk.toString()
+      buf += decoder.write(chunk)
       const lines = buf.split('\n')
       buf = lines.pop()
       for (const line of lines) yield JSON.parse(line)
     }
+    buf += decoder.end()
+    if (buf) yield JSON.parse(buf)
   }),
   objectTransform(async (record) => record.active ? record : undefined),
   objectTransform(async (record) => JSON.stringify(record) + '\n'),
