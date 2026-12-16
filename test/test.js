@@ -331,6 +331,20 @@ export async function transformerAsyncgenSupported () {
   deepEq(await db, [20, 40])
 }
 
+export async function transformerAsyncgenOptionsMerge () {
+  const multiply = transformer({ objectMode: true, multiplier: 2 }, async function * (source) {
+    for await (const value of source) yield value * this.options.multiplier
+  })
+  const defaults = multiply()
+  const overridden = multiply({ multiplier: 3 })
+  const results = Promise.all([collectObjects(defaults), collectObjects(overridden)])
+
+  defaults.end(5)
+  overridden.end(5)
+
+  deepEq(await results, [[10], [15]])
+}
+
 // Regression: with low readable HWM, async-gen fan-out used to deadlock
 // awaiting `drain` (a writable event that never fires here).
 export async function asyncgenDownstreamBackpressure () {
