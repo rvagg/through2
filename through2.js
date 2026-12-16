@@ -160,7 +160,7 @@ function setupAsyncGen (t, gen, flushFn) {
 
   ;(async () => {
     try {
-      for await (const out of gen(source)) {
+      for await (const out of gen.call(t, source)) {
         if (t.destroyed) return
         if (!t.push(out)) {
           await new Promise((resolve) => { readWaiters.push(resolve) })
