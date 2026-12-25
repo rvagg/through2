@@ -137,6 +137,20 @@ export async function asyncRejectedPropagatesError () {
   })
 }
 
+export async function asyncgenReceiver () {
+  for (const create of [transform, objectTransform, (fn) => transformer(fn)()]) {
+    let receiver
+    const stream = create(async function * (source) {
+      receiver = this
+      yield * source
+    })
+    const done = collect(stream)
+    stream.end()
+    await done
+    ok(receiver === stream, 'generator receiver must be the returned stream')
+  }
+}
+
 export async function asyncgenOneToOne () {
   const stream = objectTransform(async function * (source) {
     for await (const chunk of source) yield chunk * 2
