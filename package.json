@@ -57,7 +57,7 @@
     "polendina": "^3.2.21",
     "semantic-release": "^26.0.1",
     "standard": "^17.1.2",
-    "typescript": "^7.0.2"
+    "typescript": "~7.1.2"
   },
   "release": {
     "branches": [
