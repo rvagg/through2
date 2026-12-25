@@ -1,3 +1,13 @@
+## [5.0.15](https://github.com/rvagg/through2/compare/v5.0.14...v5.0.15) (2026-12-25)
+
+### Bug Fixes
+
+* bind async generator transforms to their stream ([#142](https://github.com/rvagg/through2/issues/142)) ([92ff5d9](https://github.com/rvagg/through2/commit/92ff5d9eeb26cfaf08a97993bae44735b79e098e))
+
+### Trivial Changes
+
+* **deps-dev:** pin typescript to ~7.1 and regenerate declaration maps ([aadf204](https://github.com/rvagg/through2/commit/aadf2046579dfbbce3824fafec87cc23daba62d9))
+
 ## [5.0.14](https://github.com/rvagg/through2/compare/v5.0.13...v5.0.14) (2026-12-11)
 
 ### Trivial Changes
