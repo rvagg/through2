@@ -137,6 +137,20 @@ export async function asyncRejectedPropagatesError () {
   })
 }
 
+export async function asyncgenReceiver () {
+  for (const create of [transform, objectTransform, (fn) => transformer(fn)()]) {
+    let receiver
+    const stream = create(async function * (source) {
+      receiver = this
+      yield * source
+    })
+    const done = collect(stream)
+    stream.end()
+    await done
+    ok(receiver === stream, 'generator receiver must be the returned stream')
+  }
+}
+
 export async function asyncgenOneToOne () {
   const stream = objectTransform(async function * (source) {
     for await (const chunk of source) yield chunk * 2
@@ -329,6 +343,20 @@ export async function transformerAsyncgenSupported () {
   b.write(10); b.write(20); b.end()
   deepEq(await da, [2, 4])
   deepEq(await db, [20, 40])
+}
+
+export async function transformerAsyncgenOptionsMerge () {
+  const multiply = transformer({ objectMode: true, multiplier: 2 }, async function * (source) {
+    for await (const value of source) yield value * this.options.multiplier
+  })
+  const defaults = multiply()
+  const overridden = multiply({ multiplier: 3 })
+  const results = Promise.all([collectObjects(defaults), collectObjects(overridden)])
+
+  defaults.end(5)
+  overridden.end(5)
+
+  deepEq(await results, [[10], [15]])
 }
 
 // Regression: with low readable HWM, async-gen fan-out used to deadlock
