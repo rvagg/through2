@@ -187,6 +187,20 @@ export async function asyncgenFilter () {
   deepEq(await done, [0, 2, 4])
 }
 
+export async function asyncgenNullYieldDoesNotEndStream () {
+  const stream = objectTransform(async function * (source) {
+    for await (const chunk of source) {
+      yield chunk > 1 ? chunk : null
+    }
+  })
+  const done = collectObjects(stream)
+  stream.write(1)
+  stream.write(2)
+  stream.write(3)
+  stream.end()
+  deepEq(await done, [2, 3])
+}
+
 export async function asyncgenWithClassicFlush () {
   const stream = objectTransform(
     async function * (source) {
