@@ -162,10 +162,7 @@ function setupAsyncGen (t, gen, flushFn) {
     try {
       for await (const out of gen.call(t, source)) {
         if (t.destroyed) return
-        // `push(null)` is the EOF sentinel, so a yielded `null` cannot be
-        // delivered as a chunk. Drop it, like an async transform returning
-        // `null`, instead of silently ending the readable side and losing
-        // every chunk the generator yields after it.
+        // drop null: push(null) is EOF, it would end the stream early
         if (out === null) continue
         if (!t.push(out)) {
           await new Promise((resolve) => { readWaiters.push(resolve) })
