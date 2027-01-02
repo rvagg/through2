@@ -162,6 +162,8 @@ function setupAsyncGen (t, gen, flushFn) {
     try {
       for await (const out of gen.call(t, source)) {
         if (t.destroyed) return
+        // drop null: push(null) is EOF, it would end the stream early
+        if (out === null) continue
         if (!t.push(out)) {
           await new Promise((resolve) => { readWaiters.push(resolve) })
         }
